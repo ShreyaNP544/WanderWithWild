@@ -64,6 +64,10 @@ The trips in `backend/src/seed-data.ts` come from the club's Instagram posts. Th
 
 Only people with a confirmed booking on a finished trip can review it or write a story about it.
 
+## Preview without a backend
+
+On Vercel, leaving `API_URL` unset deploys the frontend alone. It shows the trips saved in `frontend/lib/preview-trips.json`; signing up, booking and stories answer with a short "will open soon" message. Set `API_URL` to the backend's address and redeploy to switch to the real site.
+
 ## Credits
 
 The landing page is adapted from [overstory-studio-landing](https://kedhar.pages.dev) by Kedhareswer Naidu (MIT).

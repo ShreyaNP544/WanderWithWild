@@ -1,0 +1,300 @@
+[
+  {
+    "slug": "domzira-waterfall-cliff-jumping",
+    "title": "Domzira Waterfall Trek & Cliff Jumping",
+    "location": "Domzira Waterfall",
+    "startsFrom": "Mumbai",
+    "destination": "Domzira",
+    "category": "outdoor",
+    "summary": "A night bus from Mumbai, a morning trek to the waterfall, then cliff jumping into the green pool below it.",
+    "description": "Leave Mumbai on Saturday night, reach the base village by sunrise and trek to the Domzira waterfall after breakfast. The rest of the morning is for cliff jumping and swimming with the group.\n\nGroup discounts are available. Ask us when you book.",
+    "highlights": [
+      "Waterfall trek",
+      "Cliff jumping",
+      "Swimming in the natural pool",
+      "Group discounts"
+    ],
+    "itinerary": [
+      {
+        "time": "10:30 PM",
+        "title": "Departure from Mumbai"
+      },
+      {
+        "time": "6:00 AM",
+        "title": "Reach the base village"
+      },
+      {
+        "time": "6:15 AM",
+        "title": "Breakfast"
+      },
+      {
+        "time": "7:00 AM",
+        "title": "Start trekking"
+      },
+      {
+        "time": "7:30 AM",
+        "title": "Almost there"
+      },
+      {
+        "time": "8:00 AM",
+        "title": "Reach the waterfall"
+      },
+      {
+        "time": "9:00 AM",
+        "title": "Cliff jumping"
+      },
+      {
+        "time": "11:00 AM",
+        "title": "Fun time with your gang"
+      },
+      {
+        "time": "1:00 PM",
+        "title": "Return for lunch"
+      },
+      {
+        "time": "5:00 PM",
+        "title": "Back to Mumbai"
+      }
+    ],
+    "packingList": [],
+    "coverImage": "/images/domzira-falls.jpg",
+    "gallery": [
+      "/images/domzira-falls.jpg",
+      "/images/domzira-pool.jpg",
+      "/images/domzira-group.jpg",
+      "/images/domzira-crossing.jpg",
+      "/images/domzira-friends.jpg",
+      "/images/domzira-ledge.jpg",
+      "/images/domzira-path.jpg",
+      "/images/domzira-tree.jpg"
+    ],
+    "durationDays": 2,
+    "featured": true,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "extraCharges": [],
+    "id": "6b22eb77b996b673bcc513d4",
+    "departures": [
+      {
+        "id": "6b22eb77b996b673bcc513d5",
+        "date": "2026-11-28T00:00:00.000Z"
+      },
+      {
+        "id": "6b22eb77b996b673bcc513d6",
+        "date": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "id": "6b22eb77b996b673bcc513d7",
+        "date": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "slug": "alang-madan-kulang-range-trek",
+    "title": "Alang Madan Kulang (AMK) Range Trek & Camping",
+    "location": "Alang Madan Kulang range, Maharashtra",
+    "startsFrom": "Kasara / Pune",
+    "destination": "Alang Madan Kulang",
+    "category": "trek",
+    "terrain": "mountains",
+    "summary": "A weekend trek with camping in the Alang, Madan and Kulang range.",
+    "description": "A weekend on the Alang Madan Kulang range, with camping. Departure is on Friday night.",
+    "highlights": [
+      "Range trek",
+      "Camping"
+    ],
+    "packingList": [],
+    "coverImage": "/images/trip-amk.jpg",
+    "gallery": [
+      "/images/trip-amk.jpg"
+    ],
+    "durationDays": 2,
+    "featured": true,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "itinerary": [],
+    "extraCharges": [],
+    "id": "6b22eb77b996b673bcc513d8",
+    "departures": [
+      {
+        "id": "6b22eb77b996b673bcc513d9",
+        "date": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "slug": "gokundi-cliff-jumping-trek-camping",
+    "title": "Gokundi Cliff Jumping Trek & Camping",
+    "location": "Gokundi",
+    "startsFrom": "Mumbai / Pune",
+    "destination": "Gokundi",
+    "category": "outdoor",
+    "summary": "A weekend of trekking, cliff jumping and camping at Gokundi.",
+    "description": "Trek to the rock pools at Gokundi, jump in, and camp with the group. Departure is on Saturday night.\n\nGroup discounts are available. Ask us when you book.",
+    "highlights": [
+      "Cliff jumping",
+      "Trek",
+      "Camping",
+      "Group discounts"
+    ],
+    "packingList": [],
+    "coverImage": "/images/trip-gokundi.jpg",
+    "gallery": [
+      "/images/trip-gokundi.jpg"
+    ],
+    "durationDays": 2,
+    "featured": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "itinerary": [],
+    "extraCharges": [],
+    "id": "6b22eb77b996b673bcc513da",
+    "departures": [
+      {
+        "id": "6b22eb77b996b673bcc513db",
+        "date": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "slug": "karjat-riverside-camping",
+    "title": "Karjat Riverside Camping",
+    "location": "Karjat, Maharashtra",
+    "startsFrom": "Shelu",
+    "destination": "Karjat",
+    "category": "camping",
+    "summary": "A weekend in tents by the river at Karjat.",
+    "description": "A weekend camp beside the river at Karjat. Departure is on Saturday afternoon.\n\nGroup discounts are available. Ask us when you book.",
+    "highlights": [
+      "Riverside camping",
+      "Group discounts"
+    ],
+    "packingList": [],
+    "coverImage": "/images/trip-karjat-river.jpg",
+    "gallery": [
+      "/images/trip-karjat-river.jpg"
+    ],
+    "durationDays": 2,
+    "featured": false,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "itinerary": [],
+    "extraCharges": [],
+    "id": "6b22eb77b996b673bcc513dc",
+    "departures": [
+      {
+        "id": "6b22eb77b996b673bcc513dd",
+        "date": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "slug": "new-year-karjat-riverside-camping",
+    "title": "New Year at Karjat Riverside",
+    "location": "Karjat, Maharashtra",
+    "destination": "Karjat",
+    "category": "camping",
+    "summary": "See in 2027 by the river, with a bonfire, live music and unlimited dinner.",
+    "description": "Spend New Year’s Eve in a riverside tent at Karjat, with a bonfire and a musical night.",
+    "highlights": [
+      "Tents with riverside views",
+      "Bonfire and musical night",
+      "Live music",
+      "Food and unlimited dinner",
+      "Swimming pool",
+      "Kayaking",
+      "Movie screening and games"
+    ],
+    "packingList": [],
+    "coverImage": "/images/trip-karjat-tents.jpg",
+    "gallery": [
+      "/images/trip-karjat-tents.jpg",
+      "/images/trip-karjat-river.jpg"
+    ],
+    "durationDays": 2,
+    "featured": true,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "itinerary": [],
+    "extraCharges": [],
+    "id": "6b22eb77b996b673bcc513de",
+    "departures": [
+      {
+        "id": "6b22eb77b996b673bcc513df",
+        "date": "2026-12-31T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "slug": "new-year-pawna-lakeside-camping",
+    "title": "New Year at Pawna Lakeside",
+    "location": "Pawna Lake, Maharashtra",
+    "destination": "Pawna",
+    "category": "camping",
+    "summary": "Sunset over the lake, then a bonfire, music and a DJ to bring in 2027.",
+    "description": "Camp by Pawna Lake for New Year’s Eve, with a bonfire, a musical night and a DJ. Seats are limited.",
+    "highlights": [
+      "Lakeside camping",
+      "Sunset and lake views",
+      "Bonfire and musical night",
+      "DJ and entertainment",
+      "Food",
+      "Games"
+    ],
+    "packingList": [],
+    "coverImage": "/images/trip-pawna-tents.jpg",
+    "gallery": [
+      "/images/trip-pawna-tents.jpg"
+    ],
+    "durationDays": 2,
+    "featured": true,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "itinerary": [],
+    "extraCharges": [],
+    "id": "6b22eb77b996b673bcc513e0",
+    "departures": [
+      {
+        "id": "6b22eb77b996b673bcc513e1",
+        "date": "2026-12-31T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "slug": "new-year-alibaug-beach-camping",
+    "title": "New Year at Alibaug Beach",
+    "location": "Alibaug, Maharashtra",
+    "destination": "Alibaug",
+    "category": "camping",
+    "terrain": "coastal",
+    "summary": "Take the AC ferry to Alibaug and welcome 2027 on the beach.",
+    "description": "A New Year’s Eve beach camp at Alibaug, with a ferry ride, a bonfire, live music and a DJ night.",
+    "highlights": [
+      "AC ferry",
+      "Beach camping",
+      "Food",
+      "Live music",
+      "Bonfire",
+      "DJ night"
+    ],
+    "packingList": [],
+    "coverImage": "/images/trip-alibaug-lights.jpg",
+    "gallery": [
+      "/images/trip-alibaug-lights.jpg",
+      "/images/trip-alibaug-group.jpg"
+    ],
+    "durationDays": 2,
+    "featured": true,
+    "ratingAverage": 0,
+    "ratingCount": 0,
+    "itinerary": [],
+    "extraCharges": [],
+    "id": "6b22eb77b996b673bcc513e2",
+    "departures": [
+      {
+        "id": "6b22eb77b996b673bcc513e3",
+        "date": "2026-12-31T00:00:00.000Z"
+      }
+    ]
+  }
+]
