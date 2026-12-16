@@ -45,19 +45,12 @@ Demo login: `demo@example.com` / `trek-demo-123`.
 | `/booking/[id]` | Payment and confirmation |
 | `/account` | Bookings, past adventures, your stories, profile |
 | `/user/[username]` | Public profile |
-| `/login`, `/register`, `/forgot-password` | Account access, with emailed codes |
+| `/login`, `/register` | Log in and sign up |
 | `/about` | About us and the founder |
 
 ## Accounts
 
-Signing up and resetting a password both need a 6-digit code sent by email. The account is created only after the code is confirmed, so every account has a working email.
-
-- A code works once, for 10 minutes, with at most 5 guesses.
-- A new code can be sent after a minute, up to 3 emails per request and 10 requests per address per day.
-- Codes are stored as keyed hashes and deleted once used.
-- Without `SMTP_HOST` in `backend/.env`, development prints the codes in the terminal. For real emails, fill in the `SMTP_` settings (for Gmail: `smtp.gmail.com` and an app password).
-
-Logging in sets a 7-day session cookie. Resetting a password does not end sessions already open on other devices.
+Signing up takes a name, username, email and password, and logging in sets a 7-day session cookie. Emails are not verified yet, and there is no password reset. Verify emails before adding Google login, so nobody can claim an account with someone else's address.
 
 ## Trips
 

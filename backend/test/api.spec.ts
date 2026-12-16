@@ -10,11 +10,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 process.env.MONGODB_URI = `${process.env.TEST_MONGODB_URL ?? 'mongodb://127.0.0.1:27017'}/wwt_test_${process.pid}`;
 process.env.JWT_SECRET = 'test-secret-that-is-long-enough-to-pass';
 process.env.PAYMENT_PROVIDER = 'mock';
-process.env.SMTP_HOST = '';
 
 const { AppModule } = await import('../src/app.module.js');
 const { configureApp } = await import('../src/configure-app.js');
-const { MailService } = await import('../src/common/mail.service.js');
 const { BookingsService } = await import('../src/bookings/bookings.service.js');
 
 const DAY_MS = 86_400_000;
@@ -22,26 +20,17 @@ let app: NestExpressApplication;
 let db: Connection;
 let trip: { id: string; slug: string; title: string; open: string; past: string };
 let counter = 0;
-const inbox: { to: string; code: string }[] = [];
 
 const api = () => request(app.getHttpServer());
 const model = (name: string) => app.get<Model<any>>(getModelToken(name));
 
-const codeFor = (email: string) => inbox.findLast(({ to }) => to === email)?.code ?? '';
-
-async function register(username: string, email = `${username}@example.com`) {
-  const { body } = await api()
-    .post('/api/auth/register')
-    .send({ name: 'Test', username, email, password: 'password-1' })
-    .expect(202);
-  return { email, requestId: body.requestId as string, code: codeFor(email) };
-}
-
 async function signUp() {
   const username = `user_${++counter}`;
   const agent = request.agent(app.getHttpServer());
-  const { requestId, code } = await register(username);
-  const response = await agent.post('/api/auth/register/verify').send({ requestId, code }).expect(201);
+  const response = await agent
+    .post('/api/auth/register')
+    .send({ name: 'Test', username, email: `${username}@example.com`, password: 'password-1' })
+    .expect(201);
   return { agent, username, id: response.body.id as string };
 }
 
@@ -73,8 +62,6 @@ beforeAll(async () => {
   const module = await Test.createTestingModule({ imports: [AppModule] })
     .overrideGuard(ThrottlerGuard)
     .useValue({ canActivate: () => true })
-    .overrideProvider(MailService)
-    .useValue({ send: async (to: string, subject: string) => inbox.push({ to, code: subject.slice(0, 6) }) })
     .compile();
   app = module.createNestApplication<NestExpressApplication>();
   configureApp(app);
@@ -143,83 +130,6 @@ describe('auth', () => {
       .post('/api/auth/register')
       .send({ name: 'Again', username: 'someone_else', email, password: 'password-1' })
       .expect(409);
-  });
-
-  describe('email codes', () => {
-    const wrong = (code: string) => (code === '000000' ? '000001' : '000000');
-    const verify = (requestId: string, code: string) =>
-      api().post('/api/auth/register/verify').send({ requestId, code });
-    const letTimePass = (requestId: string, set: object) => model('Otp').updateOne({ _id: requestId }, { $set: set });
-
-    it('creates the account only after the right code, and only once', async () => {
-      const username = `user_${++counter}`;
-      const { email, requestId, code } = await register(username);
-      expect(code).toMatch(/^\d{6}$/);
-      const login = () => api().post('/api/auth/login').send({ email, password: 'password-1' });
-      await login().expect(401);
-      await verify(requestId, wrong(code)).expect(400);
-      const results = await Promise.all([verify(requestId, code), verify(requestId, code)]);
-      expect(results.map((r) => r.status).sort()).toEqual([201, 400]);
-      await login().expect(200);
-      expect(await model('Otp').countDocuments({ email })).toBe(0);
-    });
-
-    it('stops after five guesses, even when they arrive together', async () => {
-      const { requestId, code } = await register(`user_${++counter}`);
-      await Promise.all(Array.from({ length: 8 }, () => verify(requestId, wrong(code)).expect(400)));
-      await verify(requestId, code).expect(400);
-    });
-
-    it('rejects expired codes, and codes from someone else’s request', async () => {
-      const email = `shared_${++counter}@example.com`;
-      const mine = await register(`user_${++counter}`, email);
-      const theirs = await register(`user_${++counter}`, email);
-      if (mine.code !== theirs.code) await verify(theirs.requestId, mine.code).expect(400);
-      await letTimePass(mine.requestId, { codeExpiresAt: new Date(0) });
-      await verify(mine.requestId, mine.code).expect(400);
-    });
-
-    it('resends after a minute, up to three emails, without giving back guesses', async () => {
-      const { email, requestId, code } = await register(`user_${++counter}`);
-      const resend = () => api().post('/api/auth/resend-code').send({ requestId });
-      await resend().expect(429);
-      await verify(requestId, wrong(code)).expect(400);
-      for (let i = 0; i < 2; i++) {
-        await letTimePass(requestId, { sentAt: new Date(0) });
-        await resend().expect(204);
-      }
-      await letTimePass(requestId, { sentAt: new Date(0) });
-      await resend().expect(429);
-      expect((await model('Otp').findById(requestId)).attempts).toBe(1);
-      await verify(requestId, codeFor(email)).expect(201);
-    });
-
-    it('limits codes per address per day', async () => {
-      const email = `busy_${++counter}@example.com`;
-      const forgot = () => api().post('/api/auth/forgot-password').send({ email });
-      for (let i = 0; i < 10; i++) await forgot().expect(202);
-      await forgot().expect(429);
-    });
-
-    it('resets a forgotten password without revealing who has an account', async () => {
-      const { username } = await signUp();
-      const email = `${username}@example.com`;
-      const forgot = async (address: string) =>
-        (await api().post('/api/auth/forgot-password').send({ email: address }).expect(202)).body.requestId as string;
-
-      const before = inbox.length;
-      expect(await forgot('nobody@example.com')).toMatch(/^[a-f0-9]{24}$/);
-      expect(inbox).toHaveLength(before);
-
-      const requestId = await forgot(email);
-      const code = codeFor(email);
-      await verify(requestId, code).expect(400);
-      const reset = (password: string) => api().post('/api/auth/reset-password').send({ requestId, code, password });
-      await reset('short').expect(400);
-      await reset('password-2').expect(200);
-      await api().post('/api/auth/login').send({ email, password: 'password-1' }).expect(401);
-      await api().post('/api/auth/login').send({ email, password: 'password-2' }).expect(200);
-    });
   });
 
   it('never exposes an email on the public profile', async () => {
